@@ -1,0 +1,205 @@
+@import url(header.css);
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: #012F6B;
+}
+
+.quem-somos {
+    background: linear-gradient(to bottom, #000000 0%, #012F6B 50%, #012F6B 100%, #012F6B 100%);
+    color: white;
+    text-align: center;
+    padding: 160px 100px 100px; /* ↑ aumentamos o padding-top */
+    font-family: 'Lexend Exa', sans-serif;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.quem-somos h1 {
+    font-size: 6vw;
+    font-weight: 800;
+    margin-top: 5.6rem;
+    margin-bottom: 48px;
+    color: white;
+}
+
+.quem-somos p {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: white;
+    margin-bottom: 80px;
+}
+
+/* Equipe: imagens e texto em preto (sobre fundo branco) */
+.equipe {
+    color: rgb(255, 255, 255);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.membros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 60px;
+}
+
+.membro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;    /* permite que a imagem aumentada fique sobre os outros */
+    overflow: visible;     /* permite que a imagem aumentada ultrapasse o container */
+}
+
+.membro img {
+    width: 150px;
+    height: 150px;
+    border-radius: 100px;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline 0.3s ease;
+    display: block;
+    
+}
+
+.membro p {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(255, 255, 255);
+}
+
+/* Biografia também preta */
+
+.biografia {
+    background-color: #004e7571;
+    max-width: 900px;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 6px;
+    color: white;
+    font-family: 'Lexend Exa', sans-serif;
+    text-align: left;
+    box-sizing: border-box;
+    margin: auto;            
+    display: flex;           
+    flex-direction: column;  
+    justify-content: center; 
+    /* Removido height: 100%; */
+    min-height: 180px;  /* Ajuste esse valor para o tamanho desejado */
+    margin-top: 100px;     
+}
+
+
+.biografia h3 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+/* OBJETIVOS */
+.objetivos {
+    background-color: transparent;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Lexend Exa', sans-serif;
+    margin-top: 20px;
+}
+
+.objetivos h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+.cards-objetivos {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    max-width: 280px;
+    text-align: center;
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.card img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    background-color: #0a75a7;
+    border-radius: 50%;
+    padding: 15px;
+}
+
+/* AGRADECIMENTOS */
+.agradecimentos {
+    background-color: transparent;
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Lexend Exa', sans-serif;
+    color: #ffffff;
+    margin-top: 100px;
+}
+
+.agradecimentos h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.agradecimentos p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+.footer {
+    background-color: #004e7571; /* azul escuro */
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Lexend Exa', sans-serif;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* espaço entre o texto e o ícone */
+    margin-top: 100px;
+}
+
+/* Caso tenha um ícone no final (como o da imagem) */
+.footer img {
+    height: 24px;
+}
+
+.membro img.hover-active {
+    transform: scale(1.2);               /* aumenta a imagem */
+    outline: 4px solid #0a75a7;          /* contorno azul mais visível */
+    box-shadow: 0 0 15px 5px rgba(10, 117, 167, 0.7); /* sombra suave ao redor */
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline 0.3s ease;
+    position: relative;                   /* para garantir que fique sobre as outras imagens */
+    z-index: 10;
+}

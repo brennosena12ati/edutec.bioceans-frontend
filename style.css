@@ -1,0 +1,834 @@
+@import url(./header.css);
+
+/* =========================
+   RESET E CONFIGURAÇÕES BÁSICAS
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lexend Exa', sans-serif;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: #012f6b;
+}
+
+p{
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: white;
+}
+
+
+/* Espaço uniforme entre todas as sections */
+#biologia,
+.container_sections,
+#curiosidades,
+#mini-game,
+#filmes {
+  margin-bottom: 6rem;
+}
+
+/* =========================
+   VÍDEO DE FUNDO
+========================= */
+.video-fundo {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Vídeo ocupa toda a tela */
+.video-fundo video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: -2; /* vídeo atrás do overlay */
+}
+
+/* Overlay escuro */
+.video-fundo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* ajusta a opacidade para escurecer mais ou menos */
+  z-index: -1; /* entre o vídeo e o conteúdo */
+  pointer-events: none;
+}
+
+/* =========================
+   PRIMEIRA PARTE (TEXTO SOBRE VÍDEO)
+========================= */
+.primeira_parte {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 80%;
+  max-width: 1000px;
+  z-index: 10;
+}
+
+.primeira_parte h1 {
+  font-size: 6vw;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: white;
+  max-width: 1000px;
+  overflow: hidden;
+  white-space: nowrap;
+  background-clip: text;
+}
+
+.primeira_parte p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  line-height: 1.8;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* =========================
+   SEÇÃO BIOLOGIA MARINHA
+========================= */
+#biologia {
+  padding: 6rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: transparent;
+  margin-bottom: 7rem;
+}
+
+.bio {
+  flex: 1;
+}
+
+.bio h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+
+.bio p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.imagen {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.imagen img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0, 191, 255, 0.3));
+}
+
+/* =========================
+   CONTAINER SECTIONS (HISTÓRIA E COTIDIANO)
+========================= */
+.container_sections {
+  display: flex;
+  justify-content: space-around; /* distribui os blocos com espaço entre eles */
+  align-items: flex-start; /* alinha as sections no topo */
+  flex-wrap: nowrap; /* 🔹 impede que um vá para baixo do outro */
+  gap: 6rem; /* espaçamento horizontal entre as sections */
+  padding: 4rem 3rem;
+  max-width: 1800px; /* 🔹 aumenta o tamanho total do container */
+  margin: 0 auto 8rem; /* centraliza e dá espaço inferior */
+}
+
+
+#historia,
+#cotidiano {
+  flex: 1 1 600px; /* 🔹 aumenta o espaço mínimo ocupado pela section */
+  max-width: 700px; /* 🔹 permite que cresçam mais em telas grandes */
+  display: flex;
+  align-items: flex-start; /* texto um pouco mais alinhado ao topo */
+  gap: 2rem; /* mais espaço entre imagem e texto */
+  padding: 2rem 0;
+  margin-bottom: 5rem;
+}
+
+.mergulhador,
+.mergulhador-cotidiano {
+  width: 140px; /* imagem um pouco maior */
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.text-content {
+  flex: 1; /* 🔹 faz o texto ocupar todo o espaço restante */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#historia h2,
+#cotidiano h2 {
+  font-size: 2.6rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+#historia p,
+#cotidiano p {
+  font-size: 1.2rem; /* 🔹 aumenta levemente o texto */
+  line-height: 1.9;  /* melhora a leitura */
+  color: white;
+  margin-bottom: 3rem;
+  max-width: 95%; /* 🔹 texto ocupa quase toda a section */
+}
+
+#cotidiano a{
+  margin-top: 1.9rem;
+}
+
+#historia a,
+#cotidiano a {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+
+
+#historia a:hover,
+#cotidiano a:hover {
+  background: white;
+  color: #0066cc;
+}
+
+
+
+
+
+/* =========================
+   SEÇÃO VIDA
+========================= */
+#vida {
+  width: 100%;
+  text-align: center;
+}
+
+#vida h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  margin-top: 40px;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+
+/* Cards - fundo com imagens */
+.card-vida,
+.card-industria {
+  flex: 1;                           /* Ocupa o mesmo espaço dentro do container */
+  min-height: 400px;                 /* Mesma altura para ambos */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;           /* Centraliza verticalmente o conteúdo */
+  align-items: center;
+  text-align: center;
+  padding: 3rem;
+  color: white;
+  position: relative;
+  background-size: cover;            /* Preenche o card inteiro */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card-vida p{
+  max-width: 600px;
+}
+
+/* Imagens de fundo específicas */
+.card-vida {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                    url("./images/corais.avif");
+}
+
+.card-industria {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                    url("./images/industria.bg.avif");
+}
+
+/* Conteúdo do card */
+.card h3 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.card p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.card a {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.card a:hover {
+  background: white;
+  color: #0066cc;
+}
+
+/* Ilustrações dentro dos cards */
+.illustration img {
+  display: block;                 
+  max-width: 120px;               
+  height: auto;                   
+  margin-top: 2rem;             
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.3)); 
+}
+
+
+
+/* =========================
+   SEÇÃO CURIOSIDADES
+========================= */
+#curiosidades {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 2rem;
+  position: relative;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  /* Imagem de fundo diretamente no container */
+  background: 
+    url("./images/upscalemedia-transformed.jpeg") no-repeat center center;
+  background-size: cover;
+}
+
+/* Conteúdo centralizado sem card */
+#curiosidades > * {
+  position: relative;
+  z-index: 2; /* acima do overlay e da imagem */
+  max-width: 800px;
+  width: 90%;
+}
+
+/* Título */
+#curiosidades h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+
+/* Parágrafo */
+#curiosidades p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* Botão/Link */
+
+#curiosidades > *:not(a) {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  width: 90%;
+}
+
+/* Faz o botão não herdar o width do pai e mantém seu estilo */
+#curiosidades a {
+  display: inline-block;               /* mantém largura natural do conteúdo */
+  width: auto !important;              /* força o width do botão */
+  padding: 0.8rem 2rem;                /* mantém seu padding */
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+#curiosidades a:hover {
+  background: white;
+  color: #0066cc;
+}
+
+
+#curiosidades a:hover {
+  background: white;
+  color: #0066cc;
+}
+
+
+
+
+/* =========================
+   MINI GAME
+========================= */
+#mini-game {
+  padding: 6rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.informacoesJogo {
+  flex: 1;
+  /* Pequeno ajuste para melhor espaçamento interno */
+  padding: 0 1rem;
+}
+
+.informacoesJogo h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  /* Adicionado para suavizar a renderização */
+  transition: transform 0.3s ease;
+}
+
+
+.informacoesJogo p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  /* Pequeno ajuste para melhor legibilidade */
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.informacoesJogo a {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  /* Adicionado para acessibilidade: estado de foco */
+  outline: none;
+}
+
+.informacoesJogo a:hover,
+.informacoesJogo a:focus {
+  background: white;
+  color: #0066cc;
+  /* Leve elevação para foco */
+  box-shadow: 0 4px 8px rgba(0,191,255,0.3);
+}
+
+#mini-game img {
+  flex: 1;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0,191,255,0.3));
+  /* Adicionado para suavizar a transição e responsividade */
+  transition: transform 0.3s ease;
+  border-radius: 8px; /* Leve arredondamento para modernidade */
+}
+
+#mini-game img:hover {
+  /* Leve animação para interatividade */
+  transform: scale(1.05);
+}
+/* =========================
+   FILMES
+========================= */
+/* Seção principal: Container flexível para a seção de filmes */
+#filmes {
+  padding: 6rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Removido 'flex-direction: row-reverse;' para inverter de volta: imagem à esquerda, textos à direita */
+}
+
+/* Imagem da seção de filmes */
+#filmes img {
+  flex: 1;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0, 191, 255, 0.3));
+  /* Adicionado para suavizar interações */
+  transition: transform 0.3s ease;
+  border-radius: 8px; /* Leve arredondamento para modernidade */
+}
+
+
+/* Conteúdo textual da seção de filmes */
+.conteudoFilme {
+  flex: 1;
+  /* Pequeno ajuste para melhor espaçamento interno */
+  padding: 0 1rem;
+}
+
+.conteudoFilme h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  /* Adicionado para suavizar a renderização */
+  transition: transform 0.3s ease;
+}
+
+
+.conteudoFilme p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  /* Pequeno ajuste para melhor legibilidade */
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.conteudoFilme a {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  /* Adicionado para acessibilidade: estado de foco */
+  outline: none;
+}
+
+.conteudoFilme a:hover,
+.conteudoFilme a:focus {
+  background: white;
+  color: #0066cc;
+  /* Leve elevação para foco */
+  box-shadow: 0 4px 8px rgba(0, 191, 255, 0.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  padding: 4rem 2rem 2rem;
+  background: rgba(0, 20, 40, 0.8);
+  border-top: 1px solid rgba(0, 191, 255, 0.3);
+  /* Inovação: Adicionado um gradiente sutil de fundo para profundidade */
+  background: linear-gradient(135deg, rgba(0, 20, 40, 0.9) 0%, rgba(0, 50, 80, 0.7) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+
+@keyframes floatParticles {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+.developers-section {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1; /* Garante que o conteúdo fique acima do fundo decorativo */
+}
+
+.developers-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  /* Inovação: Adicionada animação de brilho pulsante */
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.imagem {
+  display: flex;
+  justify-content: center;
+  gap: 5rem; /* Aumentado de 3rem para 5rem para mais espaçamento entre as imagens */
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.imagem img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00bfff;
+  filter: drop-shadow(0 0 10px rgba(0,191,255,0.3));
+  margin-bottom: 0.5rem;
+  /* Inovação: Transições suaves e efeito de hover com rotação e brilho */
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+}
+
+.imagem {
+  gap: 8rem; /* Ajuste o valor para aumentar ou diminuir o espaço */
+}
+
+
+.dev-names {
+  display: flex;
+  justify-content: center;
+  gap: 5rem; /* Ajustado para 5rem para corresponder ao gap das imagens e manter alinhamento */
+  list-style: none;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.dev-names li {
+  font-weight: 500;
+  color: #00bfff;
+  /* Inovação: Efeito de hover nos nomes para interatividade */
+  transition: color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-column h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #00bfff;
+  position: relative;
+}
+
+
+.footer-column p {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+  /* Inovação: Hover nos links para destaque */
+  transition: opacity 0.3s ease, padding-left 0.3s ease;
+}
+
+.logo-container {
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #00bfff, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Inovação: Animação de digitação para o logo */
+  animation: typeWriter 3s steps(20) 1s both;
+}
+
+@keyframes typeWriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+  /* Inovação: Fade-in suave ao carregar */
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 0.7; transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 900px) {
+  #historia,
+  #cotidiano {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mergulhador,
+  .mergulhador-cotidiano {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .primeira_parte h1 {
+    font-size: 2.5rem;
+  }
+
+  #biologia {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  #mini-game,
+  #filmes {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-names {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .primeira_parte h1 {
+    font-size: 2rem;
+  }
+
+  .primeira_parte p {
+    font-size: 1rem;
+  }
+
+  .bio h2,
+  #vida h2,
+  #curiosidades h2,
+  .informacoesJogo h2,
+  .conteudoFilme h2,
+  .developers-section h2 {
+    font-size: 2rem;
+  }
+}
